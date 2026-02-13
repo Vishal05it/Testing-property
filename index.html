@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RealEstate | Luxury Living</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-bg: #fcf6ff;
+        --deep-purple: #4b1d6e;
+        --accent-orange: linear-gradient(90deg, #f2994a, #f2c94c);
+        --glass-white: rgba(255, 255, 255, 0.9);
+        --hero-gradient: linear-gradient(
+          135deg,
+          rgba(75, 29, 110, 0.8),
+          rgba(167, 84, 156, 0.6)
+        );
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--primary-bg);
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      /* HEADER & NAVBAR */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 8%;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        background: transparent;
+        transition: 0.35s ease;
+      }
+
+      /* visible, readable header on scroll */
+      header.scrolled {
+        background: rgba(255, 255, 255, 0.98);
+        padding: 12px 8%;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+        transition: color 0.25s ease;
+      }
+
+      header.scrolled .logo {
+        color: var(--deep-purple);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        transition: 0.3s;
+        opacity: 0.95;
+      }
+
+      header.scrolled nav a {
+        color: var(--deep-purple);
+      }
+
+      nav a:hover {
+        opacity: 1;
+        color: #f2c94c;
+      }
+
+      .btn-contact-nav {
+        background: var(--accent-orange);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      /* mobile nav toggle button (hidden on desktop) */
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+        padding: 6px;
+      }
+
+      header.scrolled .nav-toggle {
+        color: var(--deep-purple);
+      }
+
+      /* HERO SECTION */
+      .hero {
+        height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+          url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80")
+            center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 0 10%;
+        position: relative;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--hero-gradient);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 650px;
+        color: white;
+      }
+
+      .hero h1 {
+        font-size: 64px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        font-size: 18px;
+        margin-bottom: 40px;
+        opacity: 0.9;
+      }
+
+      /* SEARCH BAR */
+      .search-container {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1000px;
+        background: rgba(75, 29, 110, 0.4);
+        backdrop-filter: blur(15px);
+        padding: 15px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .search-container input,
+      .search-container select {
+        flex: 1;
+        min-width: 140px;
+        padding: 15px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+      }
+
+      .btn-search {
+        background: var(--accent-orange);
+        color: white;
+        border: none;
+        padding: 0 40px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 100px 10%;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+        color: var(--deep-purple);
+        margin-bottom: 10px;
+      }
+
+      /* ABOUT SECTION */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-img img {
+        width: 100%;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      /* LISTINGS GRID */
+      .listings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .listing-card {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .listing-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .listing-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .listing-info {
+        padding: 20px;
+      }
+
+      .listing-price {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--deep-purple);
+        margin: 10px 0;
+      }
+
+      /* SERVICES */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .service-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 30px;
+        text-align: center;
+        border: 1px solid #eee;
+      }
+
+      /* MODAL POPUP */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        display: none; /* Hidden by default */
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+      }
+
+      .modal-content {
+        background: white;
+        width: 90%;
+        max-width: 500px;
+        padding: 40px;
+        border-radius: 30px;
+        position: relative;
+        animation: slideUp 0.4s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 24px;
+        cursor: pointer;
+        color: #999;
+      }
+
+      .modal-content h3 {
+        margin-bottom: 20px;
+        color: var(--deep-purple);
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        outline: none;
+      }
+
+      .submit-modal {
+        width: 100%;
+        background: var(--accent-orange);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      #statusMsg {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 15px 30px;
+        border-radius: 10px;
+        z-index: 3000;
+        color: white;
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 40px;
+        }
+
+        /* hide inline nav and show toggle */
+        header nav {
+          display: none;
+        }
+
+        .nav-toggle {
+          display: block;
+        }
+
+        /* when nav is open (added class on header), show a compact mobile menu */
+        header.nav-open nav {
+          display: flex;
+          position: fixed;
+          top: 70px;
+          right: 16px;
+          flex-direction: column;
+          gap: 10px;
+          background: rgba(255, 255, 255, 0.98);
+          padding: 14px;
+          border-radius: 12px;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+          z-index: 1500;
+        }
+
+        header.nav-open nav a {
+          color: var(--deep-purple);
+          white-space: nowrap;
+          padding: 8px 6px;
+        }
+
+        header.nav-open .btn-contact-nav {
+          background: linear-gradient(90deg, #f2994a, #f2c94c);
+          color: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="header">
+      <a href="#" class="logo">🏠 RealEstate</a>
+      <button
+        class="nav-toggle"
+        aria-label="Toggle navigation"
+        onclick="toggleNav()"
+      >
+        ☰
+      </button>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#listings">Our Listings</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <button class="btn-contact-nav" onclick="openModal()">
+          Contact Us
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Find Your Dream Home</h1>
+        <p>
+          Explore top-rated properties and find the perfect place to call home
+          with our elite search tools.
+        </p>
+      </div>
+
+      <form class="search-container" id="searchForm">
+        <select name="location">
+          <option value="">Location</option>
+          <option value="Los Angeles">Los Angeles</option>
+          <option value="Miami">Miami</option>
+          <option value="Austin">Austin</option>
+        </select>
+        <select name="type">
+          <option value="">Property Type</option>
+          <option value="Villa">Villa</option>
+          <option value="House">House</option>
+          <option value="Apartment">Apartment</option>
+        </select>
+        <select name="minPrice">
+          <option value="0">Min Price</option>
+          <option value="500000">$500k</option>
+        </select>
+        <select name="maxPrice">
+          <option value="10000000">Max Price</option>
+          <option value="2000000">$2M</option>
+        </select>
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-img">
+          <img
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+            alt="About Us"
+          />
+        </div>
+        <div class="about-content">
+          <h2
+            style="
+              color: var(--deep-purple);
+              font-size: 32px;
+              margin-bottom: 20px;
+            "
+          >
+            Leading the Real Estate Industry
+          </h2>
+          <p style="color: #666; line-height: 1.8; margin-bottom: 20px">
+            With over 20 years of experience, we specialize in finding luxury
+            homes that match your lifestyle. Our dedicated team of experts
+            ensures a seamless journey from browsing to closing.
+          </p>
+          <button class="btn-contact-nav" style="padding: 12px 30px">
+            Read More
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS SECTION -->
+    <section id="listings" style="background: #f8f1ff">
+      <div class="section-title">
+        <h2>Our Featured Listings</h2>
+        <p>The most exclusive properties currently on the market.</p>
+      </div>
+      <div class="listings-grid">
+        <div class="listing-card">
+          <img
+            src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+          />
+          <div class="listing-info">
+            <h3>Modern Suburban House</h3>
+            <div class="listing-price">$850,000</div>
+            <p>📍 Los Angeles, CA</p>
+          </div>
+        </div>
+        <div class="listing-card">
+          <img
+            src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=80"
+          />
+          <div class="listing-info">
+            <h3>Luxurious Poolside Villa</h3>
+            <div class="listing-price">$1,350,000</div>
+            <p>📍 Miami, FL</p>
+          </div>
+        </div>
+        <div class="listing-card">
+          <img
+            src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+          />
+          <div class="listing-info">
+            <h3>Charming Family Home</h3>
+            <div class="listing-price">$675,000</div>
+            <p>📍 Austin, TX</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Tailored solutions for every real estate need.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <span style="font-size: 40px">🏠</span>
+          <h4 style="margin: 15px 0">Buy a Home</h4>
+          <p style="font-size: 14px; color: #777">
+            Find your ideal property with our expert agents.
+          </p>
+        </div>
+        <div class="service-card">
+          <span style="font-size: 40px">📊</span>
+          <h4 style="margin: 15px 0">Sell a Home</h4>
+          <p style="font-size: 14px; color: #777">
+            Get the best value for your property on the market.
+          </p>
+        </div>
+        <div class="service-card">
+          <span style="font-size: 40px">🔑</span>
+          <h4 style="margin: 15px 0">Rent a Home</h4>
+          <p style="font-size: 14px; color: #777">
+            Discover premium rentals in the most desirable areas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section
+      id="contact"
+      style="
+        background: var(--deep-purple);
+        color: white;
+        text-align: center;
+        border-radius: 50px 50px 0 0;
+      "
+    >
+      <h2>Ready to Find Your Home?</h2>
+      <p style="margin: 20px 0 40px; opacity: 0.8">
+        Contact us today to get started on your property journey.
+      </p>
+      <button
+        class="btn-contact-nav"
+        style="padding: 15px 40px; font-size: 16px"
+        onclick="openModal()"
+      >
+        Get Started
+      </button>
+    </section>
+
+    <footer
+      style="
+        text-align: center;
+        padding: 40px;
+        background: #2c1a4d;
+        color: #999;
+        font-size: 14px;
+      "
+    >
+      © 2026 RealEstate. All rights reserved.
+    </footer>
+
+    <!-- POPUP MODAL FORM -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3>Send Inquiry</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <select name="interest">
+              <option>Interested in Buying</option>
+              <option>Interested in Selling</option>
+              <option>Interested in Renting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea
+              name="message"
+              placeholder="Your Message"
+              rows="4"
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-modal" id="formSubmitBtn">
+            Submit Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="statusMsg"></div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import {
+        getAuth,
+        signInAnonymously,
+        onAuthStateChanged,
+        signInWithCustomToken,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      // Global Setup
+      const firebaseConfig = JSON.parse(__firebase_config);
+      const appId =
+        typeof __app_id !== "undefined" ? __app_id : "real-estate-v3";
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      let user = null;
+
+      // Modal Controls (Global scope for button access)
+      window.openModal = () =>
+        (document.getElementById("modalOverlay").style.display = "flex");
+      window.closeModal = () =>
+        (document.getElementById("modalOverlay").style.display = "none");
+
+      // Sticky Header + Mobile Nav
+      const headerEl = document.getElementById("header");
+
+      // show visible header sooner while scrolling and ensure nav remains readable
+      window.addEventListener("scroll", () => {
+        headerEl.classList.toggle("scrolled", window.scrollY > 20);
+        // close mobile menu when scrolling to prevent overlap
+        if (window.scrollY > 20) headerEl.classList.remove("nav-open");
+      });
+
+      // mobile nav toggle
+      window.toggleNav = () => {
+        headerEl.classList.toggle("nav-open");
+      };
+
+      // close mobile nav on desktop resize
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) headerEl.classList.remove("nav-open");
+      });
+
+      // close mobile nav on outside click
+      document.addEventListener("click", (ev) => {
+        if (
+          !headerEl.contains(ev.target) &&
+          headerEl.classList.contains("nav-open")
+        ) {
+          headerEl.classList.remove("nav-open");
+        }
+      });
+
+      // Firebase Auth
+      const initAuth = async () => {
+        if (
+          typeof __initial_auth_token !== "undefined" &&
+          __initial_auth_token
+        ) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      };
+      onAuthStateChanged(auth, (u) => (user = u));
+
+      const showStatus = (msg, isErr = false) => {
+        const el = document.getElementById("statusMsg");
+        el.textContent = msg;
+        el.style.display = "block";
+        el.style.background = isErr ? "#e74c3c" : "#2ecc71";
+        setTimeout(() => (el.style.display = "none"), 3000);
+      };
+
+      // Form Submission Logic
+      const handleInquiry = async (e) => {
+        e.preventDefault();
+        if (!user) return;
+
+        const btn = document.getElementById("formSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Processing...";
+
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+        data.timestamp = serverTimestamp();
+
+        try {
+          const col = collection(
+            db,
+            "artifacts",
+            appId,
+            "public",
+            "data",
+            "inquiries",
+          );
+          await addDoc(col, data);
+          showStatus("Inquiry sent successfully!");
+          closeModal();
+          e.target.reset();
+        } catch (err) {
+          showStatus("Error sending inquiry.", true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Submit Inquiry";
+        }
+      };
+
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", handleInquiry);
+      document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showStatus("Searching for matching properties...");
+      });
+
+      initAuth();
+    </script>
+  </body>
+</html>
